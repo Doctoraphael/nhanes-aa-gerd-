@@ -1,0 +1,56 @@
+nhanes:
+  cycle: "2017-2020pre"
+  base_url: "https://wwwn.cdc.gov/Nchs/Nhanes/2017-2018/"
+  base_url_2: "https://wwwn.cdc.gov/Nchs/Nhanes/2019-2020/"
+  use_p_prefix: true
+
+exposure:
+  aa_list:
+    - tryptophan
+    - threonine
+    - isoleucine
+    - leucine
+    - lysine
+    - methionine
+    - cystine
+    - phenylalanine
+    - tyrosine
+    - valine
+    - arginine
+    - histidine
+    - alanine
+    - aspartic_acid
+    - glutamic_acid
+    - glycine
+    - proline
+    - serine
+
+sr28:
+  # USDA ARS SR11–SR28 page provides SR28ASC.Zip (full version; includes individual amino acids)
+  sr28asc_zip_url: "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/sr28/dnload/sr28asc.zip"
+  unzip_dir: "data/ext/sr28asc"
+
+outcome:
+  gerd:
+    # 主定义：处方药处方指征/治疗类别推断 GERD（PPI/H2RA/抗酸剂等 + 指征文本关键词）
+    rx_keywords:
+      - "GERD"
+      - "gastroesophageal reflux"
+      - "acid reflux"
+      - "heartburn"
+      - "reflux esophagitis"
+    rx_classes:
+      - "PROTON PUMP INHIBITOR"
+      - "H2 ANTAGONIST"
+      - "ANTACID"
+    # 并行/敏感性：症状代理（如有症状问卷字段，则启用；没有就自动跳过）
+    symptom_keywords:
+      - "heartburn"
+      - "acid reflux"
+      - "reflux"
+analysis:
+  adult_age_min: 20
+  energy_min_kcal: 600
+  energy_max_kcal: 5000
+  require_two_recalls: true
+  output_dir: "outputs"
